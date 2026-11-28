@@ -5,7 +5,12 @@ fi
 if [[ -f /usr/share/doc/fzf/examples/completion.zsh ]]; then
   source /usr/share/doc/fzf/examples/completion.zsh     # **<Tab> 补全触发 fzf
 fi
-(( $+commands[zoxide] )) && eval "$(zoxide init zsh --cmd cd)"
+# zoxide 0.4.3（Ubuntu 22.04 的 apt 版）的 _z_cd 里调用的是 `cd` 而非 `\builtin cd`，
+# 会和它自己的 cd() 包装互相调用 -> cd: maximum nested function level reached
+# 升到 zoxide >= 0.9（GitHub release 二进制或 cargo install）后可改回：
+#   eval "$(zoxide init zsh --cmd cd)"
+# 暂时由 rupa/z 提供 z 跳转，不让 zoxide 接管 cd：
+# (( $+commands[zoxide] )) && eval "$(zoxide init zsh --cmd cd)"
 
 # ---- 即时加载：启动时立刻可用 -------------------------------------------
 zinit light zsh-users/zsh-autosuggestions        # 灰色历史建议，→ / End 接受
